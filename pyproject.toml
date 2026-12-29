@@ -13,10 +13,12 @@ dependencies = [
     "groq>=1.7.0",
     "pypdf>=7.4.2",
     "python-dotenv>=1.2.5",
+    "gunicorn>=27.0.1",
 ]
 
 [project.scripts]
 portfolio-backend = "portfolio_backend:main"
+checkgroq = "portfolio_backend:check_groq"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]

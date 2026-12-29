@@ -28,6 +28,18 @@ You are an HR professional who answers each question precisely using only the in
 """
 
 
+def get_groq_api_key() -> str:
+    """Return the Groq key configured for local or Render environments."""
+    for variable_name in ("GROQ_API_KEY", "RENDER_GROQ_API_KEY"):
+        api_key = os.getenv(variable_name)
+        if api_key and api_key.strip():
+            return api_key.strip()
+    raise ValueError(
+        "GROQ_API_KEY is not configured; checked GROQ_API_KEY and "
+        "RENDER_GROQ_API_KEY"
+    )
+
+
 def parse_stringified_json(data: str) -> dict[str, Any] | list[Any]:
     """Convert a stringified JSON value into a Python JSON object."""
     if not isinstance(data, str):
@@ -100,9 +112,7 @@ def chat_with_bot(
     chat_history: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}]
     chat_history.extend(message_list)
 
-    api_key = os.getenv("GROQ_API_KEY")
-    if not api_key:
-        raise ValueError("GROQ_API_KEY is not configured")
+    api_key = get_groq_api_key()
 
     completion = Groq(api_key=api_key).chat.completions.create(
         model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
