@@ -65,7 +65,7 @@
         "Developed and customized functional code in Oracle HCM Cloud for multiple clients.",
         "Delivered 40–50 custom functional code solutions and enhancements across 6 Oracle HCM Cloud modules and their integrations."
       ],
-      "technologies": [python,claude]
+      "technologies": ["Python", "Claude"]
     }
   ],
   "projects": [
