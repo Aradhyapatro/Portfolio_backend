@@ -4,7 +4,12 @@ import json
 
 from flask import Flask, jsonify, request
 
-from ChatBot import parse_stringified_json, validate_chat_messages
+from ChatBot import (
+    chat_with_bot,
+    parse_stringified_json,
+    system_prompt,
+    validate_chat_messages,
+)
 
 app = Flask(__name__)
 
@@ -28,6 +33,31 @@ def validate_messages():
         return jsonify({"error": str(error)}), 400
 
     return jsonify({"messages": validated_data})
+
+
+@app.post("/chat")
+def chat():
+    """Return chat history with the system prompt and assistant response."""
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify({"error": "Request body must be a JSON object"}), 400
+
+    messages = body.get("messages")
+    if not isinstance(messages, list):
+        return jsonify({"error": "Provide messages in 'messages'"}), 400
+
+    try:
+        validated_messages = validate_chat_messages(messages)
+        chat_history = chat_with_bot(system_prompt, validated_messages)
+    except (TypeError, ValueError) as error:
+        return jsonify({"error": str(error)}), 400
+
+    frontend_messages = [
+        message
+        for message in chat_history
+        if message.get("role") != "system"
+    ]
+    return jsonify({"messages": frontend_messages})
 
 
 if __name__ == "__main__":

@@ -1,6 +1,31 @@
 import json
+import os
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Any
+
+from dotenv import load_dotenv
+from groq import Groq
+
+load_dotenv()
+
+RESUME_DATA_PATH = (
+    Path(__file__).resolve().parent / "trained_data_bank" / "resume_data.json"
+)
+
+with RESUME_DATA_PATH.open(encoding="utf-8") as resume_file:
+    resume_data = json.load(resume_file)
+
+system_prompt = f"""
+#Role
+You are an HR professional who answers each question precisely using only the information provided in resume_data.json.
+{resume_data}
+
+#Constraints
+- Do not make up any information.
+- If a question is unrelated to resume_data.json, state that it is unrelated.
+
+"""
 
 
 def parse_stringified_json(data: str) -> dict[str, Any] | list[Any]:
@@ -59,4 +84,34 @@ def validate_chat_messages(
     if is_single_message:
         return validated_messages[0] if validated_messages else {}
     return validated_messages
+
+
+def chat_with_bot(
+    system_prompt: str,
+    messages: dict[str, Any] | list[Any],
+) -> list[dict[str, Any]]:
+    """Get a Groq response and append it to the validated chat history."""
+    if not isinstance(system_prompt, str) or not system_prompt.strip():
+        raise ValueError("system_prompt must be a non-empty string")
+
+    validated_messages = validate_chat_messages(messages)
+    message_list = [validated_messages] if isinstance(validated_messages, dict) else validated_messages
+
+    chat_history: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}]
+    chat_history.extend(message_list)
+
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY is not configured")
+
+    completion = Groq(api_key=api_key).chat.completions.create(
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+        messages=chat_history,
+    )
+    assistant_response = completion.choices[0].message.content
+    if not assistant_response:
+        raise ValueError("Groq returned an empty response")
+
+    chat_history.append({"role": "assistant", "content": assistant_response})
+    return chat_history
 
