@@ -1,7 +1,9 @@
 """Flask app for testing chatbot message validation."""
 
 import json
+import os
 
+from dotenv import load_dotenv
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
@@ -12,8 +14,14 @@ from ChatBot import (
     validate_chat_messages,
 )
 
+load_dotenv()
+
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": "http://localhost:5173"}})
+frontend_url = os.getenv("FRONTEND_URL")
+if not frontend_url:
+    raise RuntimeError("FRONTEND_URL environment variable is required")
+
+CORS(app, resources={r"/*": {"origins": frontend_url.rstrip("/")}})
 
 
 @app.post("/validate-messages")
