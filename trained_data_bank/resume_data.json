@@ -30,6 +30,7 @@
     "Postman",
     "Flask",
     "FastAPI",
+    "Langchain",
     "React.js",
     "MySQL",
     "Oracle SQL",
@@ -65,7 +66,7 @@
         "Developed and customized functional code in Oracle HCM Cloud for multiple clients.",
         "Delivered 40–50 custom functional code solutions and enhancements across 6 Oracle HCM Cloud modules and their integrations."
       ],
-      "technologies": ["Python", "Claude"]
+      "technologies": ["Python", "Claude", "Java", "Spring Boot", "REST APIs", "SQL", "BI Publisher"]
     }
   ],
   "projects": [
@@ -160,11 +161,9 @@
     "Applause Award (July,2025), Deloitte: For Delivering Quality Product within priority deadline and minimum help"
   ],
   "languages": [
-    "Python",
-    "Java",
-    "JavaScript",
-    "C/C++",
-    "SQL"
+    "English",
+    "Hindi",
+    "Odia"
   ],
   "source_files": [
     "AradhyaPatro_Resume.pdf",
