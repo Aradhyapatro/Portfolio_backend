@@ -3,6 +3,7 @@
 import json
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 from ChatBot import (
     chat_with_bot,
@@ -12,6 +13,7 @@ from ChatBot import (
 )
 
 app = Flask(__name__)
+CORS(app, resources={r"/*": {"origins": "http://localhost:5173"}})
 
 
 @app.post("/validate-messages")
