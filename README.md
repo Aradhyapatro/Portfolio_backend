@@ -4,7 +4,7 @@ Flask backend for portfolio chatbot validation and chat requests.
 
 ## Requirements
 
-- Python 3.14 or later
+- Python 3.14 or later, but below Python 4.0
 - Groq API access
 - A deployed or locally running frontend
 
