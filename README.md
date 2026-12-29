@@ -1,36 +1,87 @@
-# Groq API check
+# Portfolio Backend
 
-Run `checkgroq` to verify that the Groq API key is configured and accepted.
-The command checks `GROQ_API_KEY` first, then `RENDER_GROQ_API_KEY` as a
-Render-specific fallback:
+Flask backend for portfolio chatbot validation and chat requests.
 
-```sh
+## Requirements
+
+- Python 3.14 or later
+- Groq API access
+- A deployed or locally running frontend
+
+## Local setup
+
+1. Create and activate a virtual environment.
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Add the required environment variables to a `.env` file:
+
+   ```dotenv
+   GROQ_API_KEY=your_groq_api_key
+   FRONTEND_URL=http://localhost:5173
+   ```
+
+4. Start the development server:
+
+   ```bash
+   python app.py
+   ```
+
+## Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Yes | Groq API key used by the chatbot. |
+| `RENDER_GROQ_API_KEY` | No | Render-specific fallback for `GROQ_API_KEY`. |
+| `FRONTEND_URL` | Yes | Exact frontend origin permitted by Flask-CORS. |
+
+`FRONTEND_URL` must not include a trailing slash. For example:
+
+- Local development: `http://localhost:5173`
+- Production: `https://portfoliofrontendreact.vercel.app`
+
+## Groq API check
+
+Run the following command to verify that the configured Groq API key is
+accepted:
+
+```bash
 checkgroq
 ```
+
+The command checks `GROQ_API_KEY` first, then falls back to
+`RENDER_GROQ_API_KEY`.
 
 ## Render deployment
 
 Use these settings for a Render web service:
 
-- **Runtime:** Python
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `gunicorn app:app --bind 0.0.0.0:$PORT`
-- **Environment variables:** `GROQ_API_KEY`, `FRONTEND_URL`
+| Setting | Value |
+| --- | --- |
+| Runtime | Python |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `gunicorn app:app --bind 0.0.0.0:$PORT` |
 
-Set `FRONTEND_URL` to the exact deployed frontend origin, without a trailing
-slash, for example `https://portfoliofrontendreact.vercel.app`. This value
-controls which browser origin Flask-CORS permits. For local development, use
-`http://localhost:5173`.
+### Add environment variables
 
-To add `FRONTEND_URL` on Render:
+1. Open the **Render Dashboard**.
+2. Select your backend web service.
+3. Open **Environment** in the service sidebar.
+4. Select **Add Environment Variable**.
+5. Add:
 
-1. Open the Render dashboard and select the backend web service.
-2. Open **Environment** in the service sidebar.
-3. Select **Add Environment Variable**.
-4. Enter `FRONTEND_URL` as the key and the frontend origin as the value.
-5. Select **Save Changes**. Render will redeploy the service, or you can
-   manually select **Manual Deploy > Deploy latest commit**.
+   | Key | Value |
+   | --- | --- |
+   | `GROQ_API_KEY` | Your Groq API key |
+   | `FRONTEND_URL` | Your exact frontend origin |
 
-If `GROQ_API_KEY` is not present, the application also checks
-`RENDER_GROQ_API_KEY`. Add the Groq key as a Render secret/environment
-variable before deploying.
+6. Select **Save Changes**. Render will redeploy automatically.
+
+If needed, manually redeploy with **Manual Deploy → Deploy latest commit**.
+
+> [!NOTE]
+> Store `GROQ_API_KEY` as a Render secret/environment variable. Never commit
+> API keys or `.env` files to the repository.
