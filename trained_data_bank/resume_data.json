@@ -1,0 +1,173 @@
+{
+  "about_me": "AI/ML Engineer with professional software engineering experience, skilled in machine learning, deep learning, and Python-based model development. Experienced with TensorFlow, Keras, PyTorch, scikit-learn, and deploying models via Flask, Spring Boot, and REST APIs. Strong backend development background and passion for building scalable AI-driven applications.",
+  "contact": {
+    "name": "Aradhya Patro",
+    "email": "aradhyapatro14@gmail.com",
+    "phone": "+91 7064766722",
+    "location": "Hyderabad, India",
+    "linkedin": "linkedin.com/in/aradhya-patro",
+    "github": "github.com/Aradhyapatro",
+    "portfolio": "aradhyapatro.github.io/Portfolio"
+  },
+  "skills": [
+    "TensorFlow",
+    "PyTorch",
+    "scikit-learn",
+    "NumPy",
+    "Pandas",
+    "Deep Learning",
+    "Keras",
+    "Hugging Face",
+    "LLM",
+    "Python",
+    "Java",
+    "JavaScript",
+    "C/C++",
+    "SQL",
+    "Spring Boot",
+    "Node.js",
+    "RESTful APIs",
+    "Postman",
+    "Flask",
+    "FastAPI",
+    "React.js",
+    "MySQL",
+    "Oracle SQL",
+    "MongoDB",
+    "Azure",
+    "Git",
+    "GitHub",
+    "Docker",
+    "Oracle HCM Cloud",
+    "BI Publisher",
+    "Spring MVC",
+    "Spring JPA",
+    "Apache POI",
+    "Redux",
+    "HTML",
+    "CSS",
+    "IntelliJ IDEA",
+    "Eclipse",
+    "VS Code",
+    "Maven"
+  ],
+  "experience": [
+    {
+      "title": "Technical Analyst",
+      "company": "Deloitte USI",
+      "location": "Hyderabad, India",
+      "start_date": "Nov 2024",
+      "end_date": null,
+      "description": [
+        "Co-developed a Claude Artifact for Oracle Fusion that generates context-aware responses for Fast Formula and reporting queries.",
+        "Built and maintained RESTful APIs in Java and Spring Boot to integrate custom functionality with Oracle HCM Cloud, automating processes and reducing manual configuration effort.",
+        "Designed 5-8 Oracle SQL and BI Publisher reports providing direct data access to client stakeholders.",
+        "Developed and customized functional code in Oracle HCM Cloud for multiple clients.",
+        "Delivered 40–50 custom functional code solutions and enhancements across 6 Oracle HCM Cloud modules and their integrations."
+      ],
+      "technologies": [python,claude]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Multi-Cancer Detection from Medical Images/MRI Scans",
+      "description": "Developed and deployed four deep learning image‑classification models (Brain, Lung, Skin, Breast) with data augmentation and a Flask REST API, achieving high accuracy and integrated into a full‑stack web platform for hospitals.",
+      "technologies": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "Flask",
+        "Deep Learning",
+        "Full‑Stack Web Application"
+      ],
+      "links": [
+        "GitHub"
+      ]
+    },
+    {
+      "name": "Phishing Detection — ML Classification Project",
+      "description": "Built an end‑to‑end phishing URL classification pipeline with feature selection and trained seven supervised classifiers, achieving up to 95.53% accuracy and evaluated with ROC curves and other metrics.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "scikit-learn",
+        "Machine Learning",
+        "Cross‑Validation",
+        "Hyperparameter Tuning"
+      ],
+      "links": [
+        "GitHub"
+      ]
+    },
+    {
+      "name": "TrendZ - Full‑Stack Web Application",
+      "description": "Created a full‑stack application with Spring Boot backend and React.js frontend, integrated Razorpay for payments, implemented JWT authentication and role‑based authorization, and optimized database queries for scalability.",
+      "technologies": [
+        "Spring Boot",
+        "Spring JPA",
+        "React.js",
+        "Redux",
+        "MySQL",
+        "REST APIs",
+        "Razorpay API",
+        "JWT"
+      ],
+      "links": [
+        "GitHub"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Kalinga Institute of Industrial Technology (KIIT), Bhubaneswar, India",
+      "degree": "Bachelor of Technology (B.Tech)",
+      "field_of_study": "Computer Science and Engineering",
+      "start_date": "2020",
+      "end_date": "2024",
+      "details": [
+        "CGPA: 8.94 / 10"
+      ]
+    },
+    {
+      "institution": "D.A.V Public School",
+      "degree": "Class XII (CBSE)",
+      "field_of_study": null,
+      "start_date": "2018",
+      "end_date": "2020",
+      "details": [
+        "Score: 92.2%"
+      ]
+    },
+    {
+      "institution": "St. Vincent Convent School",
+      "degree": "Class X (ICSE)",
+      "field_of_study": null,
+      "start_date": "2018",
+      "end_date": "2018",
+      "details": [
+        "Score: 93.2%"
+      ]
+    }
+  ],
+  "certifications": [
+    "Microsoft Azure AI Fundamentals (AI-900)",
+    "Microsoft Azure Fundamentals (AZ-900)",
+    "IBM Data Science Certification"
+  ],
+  "achievements": [
+    "Applause Award (October,2025), Deloitte: high-impact contributions to the LA Metro project.",
+    "Applause Award (July,2025), Deloitte: For Delivering Quality Product within priority deadline and minimum help"
+  ],
+  "languages": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "C/C++",
+    "SQL"
+  ],
+  "source_files": [
+    "AradhyaPatro_Resume.pdf",
+    "Aradhya_fullstack_resume.pdf"
+  ]
+}
